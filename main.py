@@ -31,6 +31,11 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
+    # Read-back check: the file on disk must be exactly the entry line,
+    # so a partial write or encoding slip fails loudly instead of
+    # submitting a corrupted entry.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        assert f.read() == LINE + "\n", "entry.txt does not match LINE"
 
 
 if __name__ == "__main__":
